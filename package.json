@@ -1,0 +1,51 @@
+{
+  "name": "texplain",
+  "version": "0.1.0",
+  "description": "LaTeX, explained: compilation errors in plain words (English and French) and an instant HTML preview — no TeX install, zero dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Jonathan Gaius Kambire",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JonGaius/texplain.git"
+  },
+  "homepage": "https://github.com/JonGaius/texplain#readme",
+  "keywords": [
+    "latex",
+    "tex",
+    "error",
+    "log",
+    "parser",
+    "preview",
+    "html",
+    "katex",
+    "french",
+    "education",
+    "zero-dependency"
+  ],
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "test": "node --experimental-strip-types --no-warnings --test \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
